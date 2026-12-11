@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Kostanay BIL — Design Tokens (Single Source of Truth)
+   Tone: Pastel Modern Academic (Swiss Editorial + Soft Tactile Pastels)
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg-canvas: #F5F8FC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EDF2F8;
+  --bg-hover: #E5ECF5;
+
+  /* Ink & Contrast (All verified >= 4.6:1 on light surfaces) */
+  --ink-strong: #0F172A;
+  --ink-body: #27364B;
+  --ink-muted: #516278;
+  --ink-on-brand: #FFFFFF;
+
+  /* Brand Identity — Kostanay BIL Cerulean & Institutional Navy */
+  --brand: #0369A1;
+  --brand-hover: #075985;
+  --brand-navy: #0C2340;
+  --brand-ring: rgba(3, 105, 161, 0.28);
+
+  /* Pastel Modern Semantic Palettes */
+  --pastel-sky-bg: #E0F2FE;
+  --pastel-sky-bd: #BAE6FD;
+  --pastel-sky-ink: #075985;
+
+  --pastel-mint-bg: #DCFCE7;
+  --pastel-mint-bd: #A7F3D0;
+  --pastel-mint-ink: #166534;
+
+  --pastel-sand-bg: #FEF3C7;
+  --pastel-sand-bd: #FDE68A;
+  --pastel-sand-ink: #92400E;
+
+  --pastel-rose-bg: #FFE4E6;
+  --pastel-rose-bd: #FECDD3;
+  --pastel-rose-ink: #9F1239;
+
+  --pastel-slate-bg: #E2E8F0;
+  --pastel-slate-bd: #CBD5E1;
+  --pastel-slate-ink: #1E293B;
+
+  /* Structural Borders */
+  --border: #D8E1EC;
+  --border-strong: #B9C7D8;
+
+  /* Typography Roles (Full Kazakh + Russian + English glyph coverage) */
+  --font-display: 'Unbounded', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Golos Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+
+  /* 4/8px Spacing Scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* Shape Language */
+  --rad-xs: 8px;
+  --rad-sm: 12px;
+  --rad-md: 18px;
+  --rad-lg: 24px;
+  --rad-pill: 999px;
+
+  /* Calm Tactile Elevation (No glowing neon blobs) */
+  --shadow-xs: 0 1px 2px rgba(12, 35, 64, 0.04);
+  --shadow-sm: 0 4px 14px -4px rgba(12, 35, 64, 0.07);
+  --shadow-md: 0 14px 32px -10px rgba(12, 35, 64, 0.11);
+  --shadow-lg: 0 24px 48px -12px rgba(12, 35, 64, 0.18);
+
+  /* Layout Rhythm */
+  --container-max: 1220px;
+  --header-h: 72px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

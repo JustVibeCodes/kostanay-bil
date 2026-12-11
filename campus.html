@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Жизнь лицея, Клубы и Контакты — Қостанай БИЛ</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="campus">
+  <div id="site-shell-top"></div>
+
+  <main>
+    <!-- HEADER -->
+    <section class="section">
+      <div class="container split-2">
+        <div class="reveal">
+          <span class="kicker" data-i18n="camp_kicker">КАМПУС · ПАНСИОН · КОНТАКТЫ</span>
+          <h1 style="margin-top:12px" data-i18n="camp_title">Жизнь в Костанайском БИЛ: клубы, распорядок дня и связь с лицеем</h1>
+          <p style="margin-top:14px;color:var(--ink-muted)" data-i18n="camp_desc">
+            Атмосфера братства, научных кружков, робототехники KIOT и уважения к традициям. Здесь же — точный адрес в Костанае и форма обратной связи для родителей.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+            <a href="#contacts" class="btn btn-primary">Адрес и телефон в Костанае</a>
+            <a href="#clubs" class="btn btn-outline">Клубы лицея</a>
+          </div>
+        </div>
+        <div class="reveal reveal-d1">
+          <img src="assets/images/dorm-campus.svg" width="640" height="420" alt="Читальный зал и пансион Костанай БИЛ" style="border-radius:var(--rad-lg);border:1px solid var(--border);box-shadow:var(--shadow-sm)">
+        </div>
+      </div>
+    </section>
+
+    <!-- DAILY BOARDING RHYTHM -->
+    <section class="section section-alt">
+      <div class="container split-asym">
+        <div>
+          <span class="kicker">РАСПОРЯДОК ПАНСИОНА</span>
+          <h2 style="margin-top:10px" data-i18n="camp_day_title">Распорядок дня лицеиста</h2>
+          <p style="margin-top:12px;color:var(--ink-muted)">
+            Сбалансированный ритм дня учит самостоятельности, дисциплине и командной работе без перегрузок.
+          </p>
+        </div>
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-num">08:30</div>
+            <div><h3>Учебный блок (1–6 уроки)</h3><p style="font-size:0.88rem;color:var(--ink-muted);margin-top:4px">Основные занятия по государственной и международной STEM-программе, лабораторные практикумы и языковые пары.</p></div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">14:30</div>
+            <div><h3>Обед, отдых и олимпиадные лиги / клубы</h3><p style="font-size:0.88rem;color:var(--ink-muted);margin-top:4px">Тренировки резерва ҚБО, робототехника KIOT advanced, дебатный клуб, футбол, волейбол, шахматы и домбыра.</p></div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">19:00</div>
+            <div><h3>Вечерний этюд (Etüt) и чтение</h3><p style="font-size:0.88rem;color:var(--ink-muted);margin-top:4px">Два академических часа спокойной самоподготовки с поддержкой воспитателей-менторов, затем вечернее чаепитие (Чай-тайм).</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT CLUBS -->
+    <section class="section" id="clubs">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="kicker">САМОУПРАВЛЕНИЕ И ТАЛАНТЫ</span>
+            <h2 data-i18n="camp_clubs_title">Клубы и ученические сообщества</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="panel">
+            <span class="badge badge-sky mono">KIOT & IT</span>
+            <h3 style="margin-top:10px">KIOT Robotics & Programming</h3>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:6px">Arduino, IoT-проекты, спортивное программирование C++/Python, веб-разработка и участие в хакатонах.</p>
+          </div>
+          <div class="panel">
+            <span class="badge badge-mint mono">SCIENCE</span>
+            <h3 style="margin-top:10px">Zhas Galym & Ziyatker</h3>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:6px">Исследовательские проекты по экологии, химии, прикладной физике и биотехнологиям для республиканских конкурсов.</p>
+          </div>
+          <div class="panel">
+            <span class="badge badge-sand mono">LEADERSHIP</span>
+            <h3 style="margin-top:10px">Debate, MUN, Dombyra & Volunteers</h3>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:6px">Парламентские дебаты на трёх языках, ансамбль домбристов, книжный марафон Kitap Time и благотворительные ярмарки.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL KOSTANAY CONTACTS & INQUIRY FORM -->
+    <section class="section section-alt" id="contacts">
+      <div class="container split-2" style="align-items:start">
+        <div class="panel">
+          <span class="kicker">КОСТАНАЙ · КСК</span>
+          <h2 style="margin-top:8px;margin-bottom:16px" data-i18n="camp_contact_title">Контакты и адрес в Костанае</h2>
+
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="panel-subtle">
+              <div style="font-size:0.76rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase">Официальный адрес</div>
+              <strong style="display:block;margin-top:3px;color:var(--ink-strong)">г. Костанай, проспект Кобыланды батыра, 31 (Қобыланды батыр даңғылы, 31)</strong>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+                <button type="button" class="btn btn-pastel btn-sm" id="btn-copy-address">Скопировать адрес</button>
+                <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/search/?api=1&query=Костанай+Кобыланды+батыра+31" target="_blank" rel="noopener">Открыть на карте ↗</a>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div class="panel-subtle">
+                <div style="font-size:0.75rem;color:var(--ink-muted)">Приёмная директора</div>
+                <a href="tel:+77142550411" class="mono" style="font-weight:700;font-size:0.95rem;display:block;margin-top:4px">+7 (7142) 55-04-11</a>
+              </div>
+              <div class="panel-subtle">
+                <div style="font-size:0.75rem;color:var(--ink-muted)">Электронная почта</div>
+                <a href="mailto:kostanaybil@mail.kz" class="mono" style="font-weight:700;font-size:0.92rem;display:block;margin-top:4px">kostanaybil@mail.kz</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="kicker">ОБРАТНАЯ СВЯЗЬ</span>
+          <h3 style="margin-top:6px;margin-bottom:14px">Задать вопрос приёмной комиссии</h3>
+          <form id="campus-inquiry-form" style="display:flex;flex-direction:column;gap:12px">
+            <div class="field">
+              <label for="inq-name">Ваше имя (родитель / ученик)</label>
+              <input id="inq-name" class="input" required placeholder="Например: Серик Дулатұлы">
+            </div>
+            <div class="field">
+              <label for="inq-contact">Телефон или Email для ответа</label>
+              <input id="inq-contact" class="input" required placeholder="+7 777 000 00 00">
+            </div>
+            <div class="field">
+              <label for="inq-msg">Вопрос (поступление, пансион, перевод, олимпиады)</label>
+              <textarea id="inq-msg" class="textarea" rows="3" required placeholder="Здравствуйте! Подскажите даты пробного тестирования для 6 класса..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Отправить вопрос</button>
+            <div id="inq-success-note" style="display:none;padding:10px 14px;border-radius:var(--rad-sm);background:var(--pastel-mint-bg);color:var(--pastel-mint-ink);font-size:0.85rem;font-weight:600">
+              Спасибо! Ваша заявка зарегистрирована.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-shell-bottom"></div>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/shell.js"></script>
+  <script defer src="js/campus.js"></script>
+</body>
+</html>

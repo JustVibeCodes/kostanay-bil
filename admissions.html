@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Поступление в 7 класс — Қостанай БИЛ</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="admissions">
+  <div id="site-shell-top"></div>
+
+  <main>
+    <!-- HEADER -->
+    <section class="section">
+      <div class="container">
+        <div class="reveal" style="max-width:820px">
+          <span class="kicker" data-i18n="adm_kicker">ПОСТУПЛЕНИЕ В КОСТАНАЙ БИЛ · 7 КЛАСС</span>
+          <h1 style="margin-top:12px" data-i18n="adm_title">Как поступить в лицей-интернат «Білім-Инновация»</h1>
+          <p style="margin-top:14px;font-size:1.03rem;color:var(--ink-muted)" data-i18n="adm_desc">
+            Приём ведётся на конкурсной основе среди учеников 6 классов через единый республиканский портал bilemtihan.kz. Проверь этапы отбора и реши пробный мини-тест прямо ниже.
+          </p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+            <a class="btn btn-primary" href="https://bilemtihan.kz" target="_blank" rel="noopener">Регистрация на bilemtihan.kz ↗</a>
+            <a class="btn btn-pastel" href="#mini-quiz">Пройти пробный тест (5 задач)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 STEPS + INTERACTIVE DOCUMENT CHECKLIST -->
+    <section class="section section-alt">
+      <div class="container split-2" style="align-items:start">
+        <div>
+          <h2 style="margin-bottom:18px" data-i18n="adm_steps_title">4 шага поступления</h2>
+          <div class="steps-list">
+            <div class="step-item">
+              <div class="step-num">01</div>
+              <div>
+                <h3>Онлайн-заявка (Февраль – Апрель)</h3>
+                <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:4px">Регистрация ученика 6 класса на сайте bilemtihan.kz, выбор Костанайского лицея-интерната и языка сдачи тестирования (казахский или русский).</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">02</div>
+              <div>
+                <h3>I тур · Математика и Логика (Апрель)</h3>
+                <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:4px">Комплексный тест на математическое мышление, закономерности, текстовые задачи и пространственную логику (60 вопросов).</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">03</div>
+              <div>
+                <h3>II тур · Функциональная грамотность (Май)</h3>
+                <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:4px">Кандидаты с лучшими баллами I тура проходят углублённый этап по математике, чтению и грамотности (Қазақ тілі / Русский язык / История Казахстана).</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">04</div>
+              <div>
+                <h3>Зачисление и адаптационный лагерь (Июнь – Август)</h3>
+                <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:4px">Подача оригиналов документов в приёмную комиссию (пр. Кобыланды батыра, 31) и летняя языковая смена для будущих семиклассников.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="kicker">ЧЕК-ЛИСТ РОДИТЕЛЯ</span>
+          <h2 style="font-size:1.35rem;margin-top:6px;margin-bottom:14px" data-i18n="adm_docs_title">Чек-лист документов (отмечай готовое)</h2>
+          <div id="adm-docs-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 5-QUESTION ENTRANCE MINI-QUIZ -->
+    <section class="section" id="mini-quiz">
+      <div class="container" style="max-width:920px">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="kicker" data-i18n="adm_quiz_kicker">ИНТЕРАКТИВНЫЙ ТРЕНАЖЁР</span>
+            <h2 data-i18n="adm_quiz_title">Пробный мини-тест (Математика и Логика · формат БИЛ)</h2>
+            <p class="muted" data-i18n="adm_quiz_desc">5 задач в стиле I тура вступительного экзамена. Выбери ответ, чтобы сразу увидеть разбор решения.</p>
+          </div>
+        </div>
+        <div id="adm-quiz-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-shell-bottom"></div>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/shell.js"></script>
+  <script defer src="js/quiz.js"></script>
+</body>
+</html>
