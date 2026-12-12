@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Kostanay BIL — Global Config, Safe Storage & Time Utilities
+   Kostanay BIL — Global Config, Safe Storage, Theme & Time Utilities
    Works seamlessly on file:///, localhost, and GitHub Pages.
    ========================================================================== */
 (function () {
@@ -7,6 +7,7 @@
 
   const KBIL = (window.KBIL = window.KBIL || {});
   const memStore = {};
+  const THEME_KEY = 'kbil_theme';
 
   KBIL.storage = {
     get(key, fallback) {
@@ -44,32 +45,77 @@
     schoolCode: 'KOSTANAY-BIL',
     phone: '+7 (7142) 55-04-11',
     email: 'kostanaybil@mail.kz',
-    /* Optional: paste your Google Cloud OAuth Web Client ID here to activate live Google Identity Services popup on HTTPS/GitHub Pages */
-    googleClientId: '',
     portals: {
       bilOrg: 'https://bil.org.kz',
       edupage: 'https://kostanaybilim.edupage.org',
-      bilemtihan: 'https://bilemtihan.kz',
+      bilimclass: 'https://www.bilimclass.kz',
       bilEdu: 'https://bil.edu.kz'
     },
     shifts: {
       s1_830: {
-        label: { kz: '1 ауысым · 08:30', ru: '1 смена · 08:30', en: 'Shift 1 · 08:30' },
+        label: { kz: '08:30 қоңырау кестесі', ru: 'Смена 08:30', en: '08:30 Bell Schedule' },
         bells: ['08:30', '09:20', '10:15', '11:10', '12:05', '13:00', '13:55', '14:45'],
-        dur: 45
-      },
-      s1_800: {
-        label: { kz: '1 ауысым · 08:00', ru: '1 смена · 08:00', en: 'Shift 1 · 08:00' },
-        bells: ['08:00', '08:50', '09:45', '10:40', '11:35', '12:30', '13:25', '14:15'],
-        dur: 45
-      },
-      s2_1400: {
-        label: { kz: '2 ауысым · 14:00', ru: '2 смена · 14:00', en: 'Shift 2 · 14:00' },
-        bells: ['14:00', '14:50', '15:40', '16:35', '17:25', '18:15', '19:05', '19:55'],
         dur: 45
       }
     }
   };
+
+  /* Theme Helper (Light / Dark) */
+  function readSavedTheme() {
+    try {
+      const raw = localStorage.getItem(THEME_KEY);
+      if (raw === 'dark' || raw === 'light') return raw;
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed === 'dark' || parsed === 'light') return parsed;
+      }
+    } catch (e) { /* ignore */ }
+    if (memStore[THEME_KEY] === 'dark' || memStore[THEME_KEY] === 'light') {
+      return memStore[THEME_KEY];
+    }
+    return null;
+  }
+
+  KBIL.theme = {
+    get() {
+      const saved = readSavedTheme();
+      if (saved) return saved;
+      try {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+      } catch (e) { /* ignore */ }
+      return 'light';
+    },
+
+    set(mode) {
+      const next = mode === 'dark' ? 'dark' : 'light';
+      memStore[THEME_KEY] = next;
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch (e) { /* ignore */ }
+      document.documentElement.setAttribute('data-theme', next);
+      window.dispatchEvent(new CustomEvent('kbil:themechange', { detail: { theme: next } }));
+      return next;
+    },
+
+    toggle() {
+      return KBIL.theme.set(KBIL.theme.get() === 'dark' ? 'light' : 'dark');
+    },
+
+    init() {
+      const current = KBIL.theme.get();
+      document.documentElement.setAttribute('data-theme', current);
+      return current;
+    }
+  };
+
+  /* Convenience aliases */
+  KBIL.getTheme = KBIL.theme.get;
+  KBIL.setTheme = KBIL.theme.set;
+  KBIL.toggleTheme = KBIL.theme.toggle;
+
+  KBIL.theme.init();
 
   KBIL.parseHM = function (val) {
     const m = String(val || '').match(/(\d{1,2}):(\d{2})/);

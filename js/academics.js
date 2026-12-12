@@ -21,7 +21,7 @@
     tbody.innerHTML = list.map(function (row) {
       return '<tr>' +
         '<td><strong style="color:var(--ink-strong);display:block">' + KBIL.esc(row.name) + '</strong>' +
-          '<span style="font-size:0.78rem;color:var(--ink-muted)">' + KBIL.esc(row.fullName) + '</span></td>' +
+          '<span style="font-size:0.78rem;color:var(--ink-muted)">' + KBIL.esc(KBIL.pick(row.fullName)) + '</span></td>' +
         '<td><span class="badge badge-' + KBIL.esc(row.tone) + ' mono">' + KBIL.esc(row.code) + '</span></td>' +
         '<td class="mono" style="font-weight:600">' + KBIL.esc(row.date) + '</td>' +
         '<td>' + KBIL.esc(KBIL.pick(row.grades)) + '</td>' +
@@ -34,11 +34,15 @@
     const bar = document.getElementById('acad-filter-bar');
     if (!bar) return;
 
-    bar.querySelectorAll('[data-exam-filter]').forEach(function (btn) {
+    const buttons = bar.querySelectorAll('[data-exam-filter]');
+    buttons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
       btn.addEventListener('click', function () {
-        activeFilter = btn.getAttribute('data-exam-filter');
-        bar.querySelectorAll('[data-exam-filter]').forEach(function (b) {
-          b.classList.toggle('active', b === btn);
+        activeFilter = btn.getAttribute('data-exam-filter') || 'ALL';
+        buttons.forEach(function (b) {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
         renderExamsTable();
       });

@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Обучение, Олимпиады и Экзамены — Қостанай БИЛ</title>
+  <title>Экзамены и обучение — Қостанай БИЛ</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var r=(localStorage.getItem('kbil_theme')||'').replace(/"/g,'');var t=(r==='dark'||r==='light')?r:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -21,18 +22,18 @@
     <section class="section">
       <div class="container split-2">
         <div class="reveal">
-          <span class="kicker" data-i18n="acad_kicker">АКАДЕМИЧЕСКАЯ ПРОГРАММА И МОНИТОРИНГ</span>
-          <h1 style="margin-top:12px" data-i18n="acad_title">Профильный STEM, четыре языка и официальный график экзаменов БИЛ</h1>
+          <span class="kicker" data-i18n="acad_kicker">УЧЕБНАЯ ПРОГРАММА И ЭКЗАМЕНЫ</span>
+          <h1 style="margin-top:12px" data-i18n="acad_title">Четыре языка и график экзаменов БИЛ</h1>
           <p style="margin-top:14px;color:var(--ink-muted)" data-i18n="acad_desc">
-            Актуальные данные из системы BIL Platform (bil.org.kz): расписание этапов ҚБО, срезов БТС и языковых экзаменов PET / TSS с официальными коэффициентами и порогами.
+            Сроки проведения ҚБО, БТС, Cambridge PET и Turkish TSS по данным BIL Platform (bil.org.kz), а также официальные весовые коэффициенты и проходные пороги.
           </p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
-            <a href="hub.html#tab-exams" class="btn btn-primary">Рассчитать мой балл ҚБО / PET</a>
-            <a href="#exam-registry" class="btn btn-outline">Таблица экзаменов</a>
+            <a href="hub.html#tab-exams" class="btn btn-primary" data-i18n="acad_btn_calc">Калькулятор ҚБО / PET</a>
+            <a href="#exam-registry" class="btn btn-outline" data-i18n="acad_btn_table">Перейти к таблице экзаменов</a>
           </div>
         </div>
         <div class="reveal reveal-d1">
-          <img src="assets/images/stem-lab.svg" width="640" height="420" alt="STEM и олимпиадная лаборатория Костанай БИЛ" style="border-radius:var(--rad-lg);border:1px solid var(--border);box-shadow:var(--shadow-sm)">
+          <img src="assets/images/stem-lab.svg" width="640" height="420" alt="Лаборатория физики, химии и информатики Костанай БИЛ" style="border-radius:var(--rad-lg);border:1px solid var(--border);box-shadow:var(--shadow-sm)">
         </div>
       </div>
     </section>
@@ -42,31 +43,31 @@
       <div class="container">
         <div class="section-head">
           <div class="section-head-copy">
-            <span class="kicker">KZ · RU · EN · TR</span>
-            <h2 data-i18n="acad_lang_title">Четырёхъязычная модель обучения</h2>
+            <span class="kicker" data-i18n="acad_lang_kicker">KZ · RU · EN · TR</span>
+            <h2 data-i18n="acad_lang_title">Четыре языка обучения</h2>
           </div>
         </div>
 
         <div class="grid-4">
           <div class="panel">
             <span class="badge badge-sky mono">ҚАЗАҚ ТІЛІ</span>
-            <h3 style="margin-top:12px">Государственный язык и гуманитарное ядро</h3>
-            <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:8px">Қазақ тілі мен әдебиеті, Қазақстан тарихы, география, кураторские часы и республиканские проекты «Тарихым тұғырым».</p>
+            <h3 style="margin-top:12px" data-i18n="acad_l1_t">Казахский язык и гуманитарные предметы</h3>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:8px" data-i18n="acad_l1_d">Қазақ тілі мен әдебиеті, история Казахстана, география, классные часы и участие в республиканских проектах.</p>
           </div>
           <div class="panel">
             <span class="badge badge-mint mono">ENGLISH · STEM</span>
-            <h3 style="margin-top:12px">Точные науки на английском + Cambridge PET</h3>
-            <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:8px">Algebra, Geometry, Physics, Chemistry, Biology и Informatics ведутся на английском языке. В 8 классе — экзамены PET-1 и PET-2 (уровни A2–B2).</p>
+            <h3 style="margin-top:12px" data-i18n="acad_l2_t">Точные науки на английском и Cambridge PET</h3>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:8px" data-i18n="acad_l2_d">Алгебра, геометрия, физика, химия, биология и информатика на английском языке. В 8 классе сдаются PET-1 и PET-2 (уровни A2–B2).</p>
           </div>
           <div class="panel">
             <span class="badge badge-slate mono">РУССКИЙ ЯЗЫК</span>
-            <h3 style="margin-top:12px">Академическое письмо и профильные группы</h3>
-            <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:8px">Русский язык и мировая литература, подготовка к ЕНТ и аналитическим эссе в казахских и русских отделениях лицея.</p>
+            <h3 style="margin-top:12px" data-i18n="acad_l3_t">Русский язык и профильные группы</h3>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:8px" data-i18n="acad_l3_d">Русский язык и литература, академическое письмо и подготовка к ЕНТ в казахском и русском отделениях.</p>
           </div>
           <div class="panel">
             <span class="badge badge-sand mono">TÜRKÇE · TSS</span>
-            <h3 style="margin-top:12px">Турецкий язык и сертификация TSS</h3>
-            <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:8px">Разговорная практика и ежегодный уровневый экзамен Türkçe Seviye Sınavı (TSS-1) с сертификатом Üstün Başarı Belgesi.</p>
+            <h3 style="margin-top:12px" data-i18n="acad_l4_t">Турецкий язык и экзамен TSS</h3>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:8px" data-i18n="acad_l4_d">Разговорная и письменная практика, ежегодный уровневый экзамен Türkçe Seviye Sınavı (TSS-1) для 8–9 классов.</p>
           </div>
         </div>
       </div>
@@ -78,13 +79,13 @@
         <div class="section-head">
           <div class="section-head-copy">
             <span class="kicker" data-i18n="acad_exams_kicker">ДАННЫЕ BIL.ORG.KZ · 2025–2027</span>
-            <h2 data-i18n="acad_exams_title">Официальный реестр экзаменов (ҚБО · БТС · PET · TSS)</h2>
+            <h2 data-i18n="acad_exams_title">Реестр экзаменов (ҚБО · БТС · PET · TSS)</h2>
           </div>
           <div class="filter-bar" id="acad-filter-bar" role="group" aria-label="Filter exams">
-            <button type="button" class="chip active" data-exam-filter="ALL">Все (9)</button>
-            <button type="button" class="chip" data-exam-filter="KBO">ҚБО (Олимпиада)</button>
-            <button type="button" class="chip" data-exam-filter="BTS">БТС (Мониторинг)</button>
-            <button type="button" class="chip" data-exam-filter="LANG">PET & TSS (Языки)</button>
+            <button type="button" class="chip active" data-exam-filter="ALL" aria-pressed="true" data-i18n="acad_f_all">Все (9)</button>
+            <button type="button" class="chip" data-exam-filter="KBO" aria-pressed="false" data-i18n="acad_f_kbo">ҚБО (Олимпиада)</button>
+            <button type="button" class="chip" data-exam-filter="BTS" aria-pressed="false" data-i18n="acad_f_bts">БТС (Срезы)</button>
+            <button type="button" class="chip" data-exam-filter="LANG" aria-pressed="false" data-i18n="acad_f_lang">PET и TSS (Языки)</button>
           </div>
         </div>
 
@@ -93,10 +94,10 @@
             <thead>
               <tr>
                 <th data-i18n="acad_th_exam">Экзамен</th>
-                <th data-i18n="acad_th_type">Направление</th>
-                <th data-i18n="acad_th_date">Дата проведения</th>
+                <th data-i18n="acad_th_type">Тип</th>
+                <th data-i18n="acad_th_date">Дата</th>
                 <th data-i18n="acad_th_groups">Классы и группы</th>
-                <th data-i18n="acad_th_rules">Коэффициенты и пороги</th>
+                <th data-i18n="acad_th_rules">Веса и пороги</th>
               </tr>
             </thead>
             <tbody id="acad-exams-tbody"></tbody>
@@ -105,36 +106,36 @@
       </div>
     </section>
 
-    <!-- OLYMPIAD PATHWAY -->
+    <!-- OLYMPIAD STAGES -->
     <section class="section section-alt">
       <div class="container split-asym">
         <div>
-          <span class="kicker" data-i18n="acad_olymp_kicker">ОЛИМПИАДНЫЙ ТРЕК</span>
-          <h2 style="margin-top:10px" data-i18n="acad_olymp_title">Путь олимпиадника: от школьной лиги ҚБО до сборной Казахстана</h2>
-          <p style="margin-top:12px;color:var(--ink-muted)">
-            В конце 7 класса каждый лицеист выбирает профильный олимпиадный предмет и занимается в малых группах с тренерами, призёрами республиканских олимпиад и выпускниками БИЛ.
+          <span class="kicker" data-i18n="acad_olymp_kicker">ОЛИМПИАДНАЯ ПОДГОТОВКА</span>
+          <h2 style="margin-top:10px" data-i18n="acad_olymp_title">Этапы олимпиад в лицее</h2>
+          <p style="margin-top:12px;color:var(--ink-muted)" data-i18n="acad_olymp_desc">
+            В конце 7 класса ученики выбирают профильный предмет для дополнительной подготовки в малых группах с преподавателями и тренерами.
           </p>
         </div>
         <div class="steps-list">
           <div class="step-item">
             <div class="step-num">I</div>
             <div>
-              <h3>ҚБО-1, ҚБО-2 и ҚБО-3 (Ноябрь – Апрель)</h3>
-              <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:4px">Внутренняя всеказахстанская лига лицеев «Білім-Инновация» с единым рейтингом и отбором на учебно-тренировочные сборы.</p>
+              <h3 data-i18n="acad_o1_t">ҚБО-1, ҚБО-2 и ҚБО-3 (ноябрь – апрель)</h3>
+              <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:4px" data-i18n="acad_o1_d">Внутренняя олимпиада сети лицеев «Білім-Инновация» в три этапа с общим рейтингом и отбором на сборы.</p>
             </div>
           </div>
           <div class="step-item">
             <div class="step-num">II</div>
             <div>
-              <h3>Областной и Республиканский этапы + Жас Ғалым</h3>
-              <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:4px">Защита научных проектов, Президентская олимпиада, Жаутыковская олимпиада и республиканские сборы «Зияткер».</p>
+              <h3 data-i18n="acad_o2_t">Областной и республиканский этапы, проекты «Жас Ғалым»</h3>
+              <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:4px" data-i18n="acad_o2_d">Участие в республиканской олимпиаде, Жаутыковской олимпиаде, Президентской олимпиаде и защите научных проектов.</p>
             </div>
           </div>
           <div class="step-item">
             <div class="step-num">III</div>
             <div>
-              <h3>Международные олимпиады (IMO · IPhO · IChO · IOI · IBO)</h3>
-              <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:4px">Прямое поступление на гранты топовых университетов Казахстана и мира для призёров республиканских и мировых первенств.</p>
+              <h3 data-i18n="acad_o3_t">Международные олимпиады (IMO, IPhO, IChO, IOI, IBO)</h3>
+              <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:4px" data-i18n="acad_o3_d">Подготовка кандидатов в национальную сборную Казахстана по математике, физике, химии, информатике и биологии.</p>
             </div>
           </div>
         </div>

@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Kostanay BIL — Signature Home Hero Controller
-   1. Real-Time Lyceum Bell & Lesson Countdown
+   Kostanay BIL — Home Hero Controller
+   1. Real Kostanay BIL 08:30 Single-Shift Bell Schedule (or user's saved timetable)
    2. Interactive Monthly BIL Platform Events Calendar (bil.org.kz events)
-   3. Digital Ecosystem Dock
+   3. Core Official Portals Grid
    ========================================================================== */
 (function () {
   'use strict';
@@ -25,8 +25,13 @@
     en: ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU']
   };
 
-  let viewYear = 2026;
-  let viewMonth = 11; /* 0-indexed: 11 = December 2026 */
+  const DEFAULT_BELLS = ['08:30', '09:20', '10:15', '11:10', '12:05', '13:00', '13:55', '14:45'];
+  const DEFAULT_DUR = 45;
+
+  const initDate = new Date();
+  const inRange = initDate.getFullYear() === 2026 || initDate.getFullYear() === 2027;
+  let viewYear = inRange ? initDate.getFullYear() : 2026;
+  let viewMonth = inRange ? initDate.getMonth() : 11; /* 0-indexed: 11 = December 2026 */
   let selectedIso = '';
 
   function isoDate(y, m0, d) {
@@ -39,6 +44,41 @@
     });
   }
 
+  function getShiftSchedule() {
+    const cfgShift = KBIL.CONFIG && KBIL.CONFIG.shifts && KBIL.CONFIG.shifts.s1_830;
+    const bells = (cfgShift && Array.isArray(cfgShift.bells) && cfgShift.bells.length) ? cfgShift.bells : DEFAULT_BELLS;
+    const dur = (cfgShift && Number(cfgShift.dur)) || DEFAULT_DUR;
+    return bells.map(function (st, idx) {
+      return {
+        num: idx + 1,
+        st: st,
+        en: KBIL.addMin ? KBIL.addMin(st, dur) : st,
+        nm: '',
+        rm: ''
+      };
+    });
+  }
+
+  function getSavedDayLessons(dw) {
+    if (!KBIL.storage || dw < 1 || dw > 6) return null;
+    const user = (KBIL.auth && typeof KBIL.auth.getUser === 'function') ? KBIL.auth.getUser() : null;
+    const wsKey = 'kbil_ws_v1_' + (user && user.id ? user.id : 'guest');
+    const ws = KBIL.storage.get(wsKey, null);
+    if (!ws || ws.isDemo || ws.source === 'demo' || !ws.tt || !Array.isArray(ws.tt[String(dw)]) || ws.tt[String(dw)].length === 0) {
+      return null;
+    }
+    return ws.tt[String(dw)]
+      .filter(function (l) { return l && l.st && l.en; })
+      .slice()
+      .sort(function (a, b) { return KBIL.t2m(a.st) - KBIL.t2m(b.st); });
+  }
+
+  function periodLabel(num, lang) {
+    if (lang === 'kz') return num + '-сабақ';
+    if (lang === 'en') return 'Period ' + num;
+    return num + '-й урок';
+  }
+
   function renderLiveBell() {
     const box = document.getElementById('home-live-bell');
     if (!box) return;
@@ -47,14 +87,12 @@
     const nowM = now.getHours() * 60 + now.getMinutes();
     const dw = now.getDay();
 
-    const sampleLessons = [
-      { num: 1, st: '08:30', en: '09:15', nm: { ru: 'Algebra (STEM English)', kz: 'Algebra (Ағылшын тілінде)', en: 'Algebra (STEM English)' }, rm: '204' },
-      { num: 2, st: '09:20', en: '10:05', nm: { ru: 'Physics · Олимпиадная группа', kz: 'Physics · Олимпиадалық топ', en: 'Physics · Olympiad Track' }, rm: '301' },
-      { num: 3, st: '10:15', en: '11:00', nm: { ru: 'Chemistry Lab', kz: 'Chemistry Lab', en: 'Chemistry Lab' }, rm: '304' },
-      { num: 4, st: '11:10', en: '11:55', nm: { ru: 'Қазақстан тарихы', kz: 'Қазақстан тарихы', en: 'History of Kazakhstan' }, rm: '215' },
-      { num: 5, st: '12:05', en: '12:50', nm: { ru: 'Informatics / Python & C++', kz: 'Informatics / Python & C++', en: 'Informatics / Python & C++' }, rm: '401' },
-      { num: 6, st: '13:00', en: '13:45', nm: { ru: 'Английский язык (Cambridge PET)', kz: 'Ағылшын тілі (Cambridge PET)', en: 'Cambridge English (PET/B2)' }, rm: '212' }
-    ];
+    const savedLessons = getSavedDayLessons(dw);
+    const hasPersonal = Boolean(savedLessons && savedLessons.length);
+    const periods = hasPersonal ? savedLessons : getShiftSchedule();
+
+    const minUnit = lang === 'en' ? 'min' : 'мин';
+    const roomPrefix = lang === 'kz' ? 'Каб. ' : lang === 'en' ? 'Rm ' : 'Каб. ';
 
     let title = '';
     let sub = '';
@@ -62,42 +100,72 @@
     let pct = 0;
 
     if (dw === 0) {
-      title = lang === 'kz' ? 'Жексенбі · Демалыс күні' : lang === 'en' ? 'Sunday · Campus Rest Day' : 'Воскресенье · Выходной день';
-      sub = lang === 'kz' ? 'Дүйсенбі 08:30 — 1-сабақ: Algebra (каб. 204)' : lang === 'en' ? 'Monday 08:30 — Period 1: Algebra (Rm 204)' : 'В понедельник 08:30 — 1-й урок: Algebra (каб. 204)';
+      title = lang === 'kz'
+        ? 'Жексенбі · Демалыс күні'
+        : lang === 'en'
+          ? 'Sunday · No classes'
+          : 'Воскресенье · Выходной';
+      sub = lang === 'kz'
+        ? '1-сабақ дүйсенбі 08:30-да басталады (08:30–15:30)'
+        : lang === 'en'
+          ? 'Period 1 starts Monday at 08:30 (single shift 08:30–15:30)'
+          : '1-й урок в понедельник в 08:30 (единая смена 08:30–15:30)';
       rightBadge = '08:30';
     } else {
       let matched = false;
-      for (let i = 0; i < sampleLessons.length; i++) {
-        const L = sampleLessons[i];
+      for (let i = 0; i < periods.length; i++) {
+        const L = periods[i];
         const s = KBIL.t2m(L.st);
         const e = KBIL.t2m(L.en);
+        const pLbl = periodLabel(L.num || (i + 1), lang);
+        const lessonTitle = (hasPersonal && L.nm) ? (pLbl + ' · ' + L.nm) : pLbl;
+        const roomSuffix = (hasPersonal && L.rm) ? (' · ' + roomPrefix + L.rm) : '';
+
         if (nowM >= s && nowM < e) {
           const left = e - nowM;
-          pct = Math.max(6, Math.min(100, Math.round(((nowM - s) / (e - s)) * 100)));
-          title = L.num + (lang === 'en' ? ' Period · ' : '-й урок · ') + KBIL.pick(L.nm);
-          sub = L.st + '–' + L.en + ' · Каб. ' + L.rm;
-          rightBadge = (lang === 'kz' ? 'қалды ' : lang === 'en' ? 'left ' : 'ост. ') + left + ' мин';
+          pct = Math.max(6, Math.min(100, Math.round(((nowM - s) / Math.max(1, e - s)) * 100)));
+          title = lessonTitle;
+          sub = L.st + '–' + L.en + roomSuffix + (!hasPersonal ? (lang === 'kz' ? ' · 1 ауысым (08:30–15:30)' : lang === 'en' ? ' · Single shift (08:30–15:30)' : ' · 1 смена (08:30–15:30)') : '');
+          rightBadge = (lang === 'kz' ? 'қалды ' : lang === 'en' ? 'left ' : 'ост. ') + left + ' ' + minUnit;
           matched = true;
           break;
         } else if (nowM < s) {
           const wait = s - nowM;
-          title = (i === 0
-            ? (lang === 'kz' ? 'Таңғы жиын · 1-сабаққа дейін' : lang === 'en' ? 'Before Period 1' : 'До 1-го урока')
-            : (lang === 'kz' ? 'Үзіліс · Келесі: ' : lang === 'en' ? 'Break · Next: ' : 'Перемена · Далее: ')) + ' ' + KBIL.pick(L.nm);
-          sub = (lang === 'en' ? 'Starts at ' : 'Начало в ') + L.st + ' · Каб. ' + L.rm;
-          rightBadge = wait <= 120 ? ((lang === 'en' ? 'in ' : 'через ') + wait + ' мин') : L.st;
+          if (i === 0) {
+            title = (lang === 'kz' ? '1-сабаққа дейін' : lang === 'en' ? 'Before Period 1' : 'До 1-го урока') + ((hasPersonal && L.nm) ? (' · ' + L.nm) : '');
+          } else {
+            title = (lang === 'kz' ? 'Үзіліс · Келесі: ' : lang === 'en' ? 'Break · Next: ' : 'Перемена · Далее: ') + lessonTitle;
+          }
+          sub = (lang === 'kz' ? 'Басталуы ' : lang === 'en' ? 'Starts at ' : 'Начало в ') + L.st + ' (' + L.st + '–' + L.en + ')' + roomSuffix;
+          rightBadge = wait <= 120
+            ? (lang === 'kz' ? wait + ' ' + minUnit + ' кейін' : lang === 'en' ? 'in ' + wait + ' ' + minUnit : 'через ' + wait + ' ' + minUnit)
+            : L.st;
           pct = i === 0 ? 0 : 100;
           matched = true;
           break;
         }
       }
+
       if (!matched) {
-        title = lang === 'kz' ? 'Негізгі сабақтар аяқталды · ҚБО / Клуб уақыты' : lang === 'en' ? 'Core classes done · Olympiad & Club Hours' : 'Уроки завершены · Время клубов, ҚБО и самоподготовки';
-        sub = lang === 'kz' ? '15:30–17:30 Олимпиадалық резерв · KIOT Robotics · Etüt' : lang === 'en' ? '15:30–17:30 Olympiad Reserve · KIOT Robotics · Evening Study' : '15:30–17:30 Олимпиадный резерв · KIOT Robotics · Вечерний этюд';
-        rightBadge = 'Etüt';
+        const lastEnd = periods.length ? periods[periods.length - 1].en : '15:30';
+        title = lang === 'kz'
+          ? 'Бүгінгі сабақтар аяқталды (08:30–' + lastEnd + ')'
+          : lang === 'en'
+            ? 'Classes finished for today (08:30–' + lastEnd + ')'
+            : 'Уроки смены завершены (08:30–' + lastEnd + ')';
+        sub = lang === 'kz'
+          ? '15:30-дан кейін — үйірмелер, ҚБО дайындығы және кешкі этюд'
+          : lang === 'en'
+            ? 'After 15:30 — clubs, KBO training, and evening study'
+            : 'После 15:30 — кружки, подготовка к ҚБО и вечерняя самоподготовка';
+        rightBadge = '08:30–' + lastEnd;
         pct = 100;
       }
     }
+
+    const linkText = hasPersonal
+      ? (lang === 'kz' ? 'Менің кестем →' : lang === 'en' ? 'My timetable →' : 'Моё расписание →')
+      : (lang === 'kz' ? 'Өз кестеңді қосу →' : lang === 'en' ? 'Add your timetable →' : 'Добавить своё расписание →');
 
     box.innerHTML =
       '<div class="live-bell-top">' +
@@ -110,7 +178,7 @@
       '<div style="margin-top:8px;font-weight:700;font-size:1rem;color:var(--ink-strong)">' + KBIL.esc(title) + '</div>' +
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px;font-size:0.83rem;color:var(--ink-muted);flex-wrap:wrap">' +
         '<span>' + KBIL.esc(sub) + '</span>' +
-        '<a href="hub.html" style="font-weight:700;font-size:0.82rem">' + (lang === 'kz' ? 'Толық кесте →' : lang === 'en' ? 'Full schedule →' : 'Моё расписание →') + '</a>' +
+        '<a href="hub.html" style="font-weight:700;font-size:0.82rem">' + KBIL.esc(linkText) + '</a>' +
       '</div>' +
       (pct > 0 ? '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' : '');
   }
@@ -134,7 +202,7 @@
     for (let d = 1; d <= daysInMonth; d++) {
       const iso = isoDate(viewYear, viewMonth, d);
       const evs = eventsOnDate(iso);
-      const isToday = iso === todayIso || (!todayIso.startsWith('2026-12') && iso === '2026-12-11' && !selectedIso);
+      const isToday = iso === todayIso || (!inRange && iso === '2026-12-12' && !selectedIso);
       const isSel = selectedIso === iso;
       const cls = 'cal-day' + (isToday ? ' today' : '') + (isSel ? ' selected' : '');
       const dot = evs.length ? '<span class="cal-dot"></span>' : '';
@@ -150,34 +218,47 @@
           return ev.start.startsWith(ym) || ev.end.startsWith(ym);
         });
 
-    const listToRender = shownEvents.length ? shownEvents : (KBIL.EVENTS || []).slice(0, 4);
+    const listToRender = selectedIso ? shownEvents : (shownEvents.length ? shownEvents : (KBIL.EVENTS || []).slice(0, 4));
 
-    const eventsHtml = listToRender.slice(0, 5).map(function (ev) {
-      const parts = ev.start.split('-').map(Number);
-      const mShort = (MON_SHORT[lang] || MON_SHORT.ru)[(parts[1] - 1 + 12) % 12];
-      return '<div class="event-row">' +
-        '<div class="event-date-box ' + KBIL.esc(ev.tone) + '">' +
-          '<small>' + KBIL.esc(mShort) + '</small>' +
-          '<strong>' + parts[2] + '</strong>' +
-        '</div>' +
-        '<div style="min-width:0;flex:1">' +
-          '<div style="font-weight:700;font-size:0.88rem;color:var(--ink-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + KBIL.esc(KBIL.pick(ev.title)) + '</div>' +
-          '<div style="font-size:0.77rem;color:var(--ink-muted)">' + KBIL.esc(KBIL.pick(ev.rangeLabel)) + ' · ' + KBIL.esc(ev.tag) + '</div>' +
-        '</div>' +
-        '<span class="badge badge-slate" style="font-size:0.7rem">' + KBIL.esc(KBIL.pick(ev.status)) + '</span>' +
-      '</div>';
-    }).join('');
+    const emptyLabel = lang === 'kz' ? 'Бұл күнге іс-шара жоқ' : lang === 'en' ? 'No events on this date' : 'На эту дату событий нет';
+    const prevLabel = lang === 'kz' ? 'Алдыңғы ай' : lang === 'en' ? 'Previous month' : 'Предыдущий месяц';
+    const nextLabel = lang === 'kz' ? 'Келесі ай' : lang === 'en' ? 'Next month' : 'Следующий месяц';
+
+    const eventsHtml = listToRender.length
+      ? listToRender.slice(0, 5).map(function (ev) {
+          const parts = ev.start.split('-').map(Number);
+          const mShort = (MON_SHORT[lang] || MON_SHORT.ru)[(parts[1] - 1 + 12) % 12];
+          return '<div class="event-row">' +
+            '<div class="event-date-box ' + KBIL.esc(ev.tone) + '">' +
+              '<small>' + KBIL.esc(mShort) + '</small>' +
+              '<strong>' + parts[2] + '</strong>' +
+            '</div>' +
+            '<div style="min-width:0;flex:1">' +
+              '<div style="font-weight:700;font-size:0.88rem;color:var(--ink-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + KBIL.esc(KBIL.pick(ev.title)) + '</div>' +
+              '<div style="font-size:0.77rem;color:var(--ink-muted)">' + KBIL.esc(KBIL.pick(ev.rangeLabel)) + ' · ' + KBIL.esc(KBIL.pick(ev.tag)) + '</div>' +
+            '</div>' +
+            '<span class="badge badge-slate" style="font-size:0.7rem">' + KBIL.esc(KBIL.pick(ev.status)) + '</span>' +
+          '</div>';
+        }).join('')
+      : '<div style="padding:10px 4px;font-size:0.84rem;color:var(--ink-muted)">' + KBIL.esc(emptyLabel) + '</div>';
+
+    const selectedHeading = lang === 'kz'
+      ? ('Күн оқиғалары: ' + selectedIso)
+      : lang === 'en'
+        ? ('Events on ' + selectedIso)
+        : ('События на ' + selectedIso);
+    const showAllLabel = lang === 'kz' ? 'Барлығын көрсету' : lang === 'en' ? 'Show all' : 'Показать все';
 
     mount.innerHTML =
       '<div class="cal-header">' +
         '<div>' +
-          '<span class="mono" style="font-size:0.72rem;font-weight:700;color:var(--brand);text-transform:uppercase">BIL.ORG.KZ · LIVE</span>' +
+          '<span class="mono" style="font-size:0.72rem;font-weight:700;color:var(--brand);text-transform:uppercase">BIL.ORG.KZ</span>' +
           '<h3 style="font-size:1.08rem;margin-top:2px">' + KBIL.esc((MONTHS[lang] || MONTHS.ru)[viewMonth]) + ' ' + viewYear + '</h3>' +
         '</div>' +
         '<div class="cal-nav-btns">' +
           '<button type="button" class="btn btn-pastel btn-sm" id="cal-btn-today">' + KBIL.esc(KBIL.t('cal_today')) + '</button>' +
-          '<button type="button" class="icon-btn" id="cal-btn-prev" aria-label="Previous month">' + KBIL.ICONS.chevL + '</button>' +
-          '<button type="button" class="icon-btn" id="cal-btn-next" aria-label="Next month">' + KBIL.ICONS.chevR + '</button>' +
+          '<button type="button" class="icon-btn" id="cal-btn-prev" aria-label="' + KBIL.esc(prevLabel) + '">' + KBIL.ICONS.chevL + '</button>' +
+          '<button type="button" class="icon-btn" id="cal-btn-next" aria-label="' + KBIL.esc(nextLabel) + '">' + KBIL.ICONS.chevR + '</button>' +
         '</div>' +
       '</div>' +
       '<div class="cal-weekdays">' +
@@ -186,8 +267,8 @@
       '<div class="cal-days">' + cellsHtml + '</div>' +
       '<div class="event-list">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;font-weight:700;color:var(--ink-muted)">' +
-          '<span>' + (selectedIso ? ('События на ' + selectedIso) : KBIL.esc(KBIL.t('cal_upcoming'))) + '</span>' +
-          (selectedIso ? '<button type="button" id="cal-clear-sel" style="border:0;background:none;color:var(--brand);font-weight:700;font-size:0.76rem">Показать все</button>' : '') +
+          '<span>' + KBIL.esc(selectedIso ? selectedHeading : KBIL.t('cal_upcoming')) + '</span>' +
+          (selectedIso ? '<button type="button" id="cal-clear-sel" style="border:0;background:none;color:var(--brand);font-weight:700;font-size:0.76rem">' + KBIL.esc(showAllLabel) + '</button>' : '') +
         '</div>' +
         eventsHtml +
       '</div>';
@@ -206,8 +287,14 @@
     };
     document.getElementById('cal-btn-today').onclick = function () {
       selectedIso = '';
-      viewYear = 2026;
-      viewMonth = 11;
+      const cur = new Date();
+      if (cur.getFullYear() === 2026 || cur.getFullYear() === 2027) {
+        viewYear = cur.getFullYear();
+        viewMonth = cur.getMonth();
+      } else {
+        viewYear = 2026;
+        viewMonth = 11;
+      }
       renderCalendar();
     };
     const clr = document.getElementById('cal-clear-sel');
@@ -228,11 +315,11 @@
     box.innerHTML = (KBIL.ECOSYSTEM || []).map(function (item) {
       return '<a class="eco-tile" href="' + item.url + '" target="_blank" rel="noopener">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px">' +
-          '<span class="badge badge-sky" style="font-size:0.68rem;padding:2px 8px">' + KBIL.esc(item.badge) + '</span>' +
+          '<span class="badge badge-sky" style="font-size:0.68rem;padding:2px 8px">' + KBIL.esc(KBIL.pick(item.badge)) + '</span>' +
           '<span style="color:var(--ink-muted)">' + KBIL.ICONS.external + '</span>' +
         '</div>' +
-        '<strong style="margin-top:6px">' + KBIL.esc(item.name) + '</strong>' +
-        '<span>' + KBIL.esc(item.sub) + '</span>' +
+        '<strong style="margin-top:6px">' + KBIL.esc(KBIL.pick(item.name)) + '</strong>' +
+        '<span>' + KBIL.esc(KBIL.pick(item.sub)) + '</span>' +
       '</a>';
     }).join('');
   }
@@ -245,6 +332,8 @@
     window.addEventListener('kbil:langchange', function () {
       renderLiveBell();
       renderCalendar();
+      renderEcosystem();
     });
+    window.addEventListener('kbil:authchange', renderLiveBell);
   });
 })();

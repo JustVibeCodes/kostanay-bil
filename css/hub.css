@@ -1,37 +1,49 @@
 /* ==========================================================================
-   Student Hub (BilimOS Web + Personal BIL Platform Dashboard)
-   Styled in Pastel Modern Academic Aesthetic
+   Student Hub (BilimOS Web Diary, Single 08:30 Schedule & Exam Calculators)
+   Clean Light & Dark Theme Support · Zero Horizontal Overflow at 375px
    ========================================================================== */
 
+/* Sleek, Compact Single-Row Profile Banner */
 .hub-profile-banner {
   background: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: var(--rad-lg);
-  padding: var(--sp-5) var(--sp-6);
+  border-radius: var(--rad-md);
+  padding: var(--sp-4) var(--sp-5);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--sp-5);
+  gap: var(--sp-4);
   flex-wrap: wrap;
-  box-shadow: var(--shadow-sm);
-  margin-bottom: var(--sp-6);
+  box-shadow: var(--shadow-xs);
+  margin-bottom: var(--sp-4);
 }
 
 .hub-profile-left {
   display: flex;
   align-items: center;
-  gap: var(--sp-4);
+  gap: var(--sp-3);
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.hub-profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .hub-avatar-lg {
-  width: 56px;
-  height: 56px;
-  border-radius: 18px;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
   background: var(--pastel-sky-bg);
   border: 1.5px solid var(--pastel-sky-bd);
   color: var(--pastel-sky-ink);
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -39,42 +51,156 @@
   flex-shrink: 0;
 }
 
+/* Honest Demo / BilimClass Sync Notice Banner */
+.demo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  margin-bottom: var(--sp-5);
+  border-radius: var(--rad-md);
+  background: var(--pastel-sand-bg);
+  border: 1px solid var(--pastel-sand-bd);
+  color: var(--ink-body);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.demo-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 240px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.demo-banner-copy strong,
+.demo-banner strong {
+  color: var(--ink-strong);
+  font-size: 0.92rem;
+}
+
+.demo-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.demo-banner-actions .btn,
+.hub-profile-actions .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+@media (max-width: 540px) {
+  .demo-banner {
+    padding: 14px;
+    gap: 12px;
+  }
+  .demo-banner-actions {
+    width: 100%;
+  }
+  .demo-banner-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* Compact 4-Tab Workspace Navigation */
 .hub-nav-tabs {
   display: flex;
   align-items: center;
+  gap: 6px;
+  padding: 5px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--rad-md);
+  box-shadow: var(--shadow-xs);
+  margin-bottom: var(--sp-5);
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: var(--sp-6);
 }
 
 .hub-tab-btn {
-  min-height: 44px;
-  padding: 10px 18px;
+  flex: 1 1 0;
+  min-height: 42px;
+  padding: 9px 14px;
   border-radius: var(--rad-sm);
-  border: 1px solid var(--border);
-  background: var(--bg-surface);
+  border: 1px solid transparent;
+  background: transparent;
   color: var(--ink-body);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   white-space: nowrap;
-  transition: all 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
 .hub-tab-btn:hover {
   background: var(--bg-subtle);
-  border-color: var(--brand);
+  color: var(--ink-strong);
 }
 
 .hub-tab-btn.active {
-  background: var(--brand-navy);
-  border-color: var(--brand-navy);
-  color: #FFFFFF;
+  background: var(--btn-navy-bg);
+  border-color: var(--btn-navy-bg);
+  color: var(--btn-navy-ink);
+  box-shadow: var(--shadow-xs);
 }
 
-/* Schedule Today + Weekly Grid */
+@media (max-width: 720px) {
+  .hub-nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .hub-tab-btn {
+    white-space: normal;
+    text-align: center;
+    font-size: 0.82rem;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+}
+
+/* Unified Single Schedule Panel (08:30 Shift) */
+.sched-single-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--rad-lg);
+  padding: var(--sp-6);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  min-width: 0;
+}
+
+.sched-status-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  padding: 13px 16px;
+  border-radius: var(--rad-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand);
+}
+
+/* Legacy 2-column schedule fallback (kept for compatibility) */
 .sched-grid-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
@@ -88,18 +214,20 @@
   }
 }
 
+/* Mon–Sat Day Tabs */
 .day-tabs {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 6px;
-  margin-bottom: var(--sp-4);
 }
 
 .day-tab {
   min-height: 44px;
+  padding: 6px 4px;
   border-radius: var(--rad-sm);
   border: 1px solid var(--border);
-  background: var(--bg-canvas);
+  background: var(--bg-subtle);
+  color: var(--ink-body);
   font-weight: 700;
   font-size: 0.84rem;
   display: flex;
@@ -107,14 +235,49 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  position: relative;
+}
+
+.day-tab:hover {
+  background: var(--bg-hover);
+  border-color: var(--brand);
+  color: var(--ink-strong);
 }
 
 .day-tab.active {
   background: var(--brand);
   border-color: var(--brand);
-  color: #FFFFFF;
+  color: var(--ink-on-brand);
 }
 
+.day-today-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.day-tab.active .day-today-dot {
+  background: var(--ink-on-brand);
+}
+
+@media (max-width: 540px) {
+  .sched-single-panel {
+    padding: var(--sp-4);
+    border-radius: var(--rad-md);
+    gap: var(--sp-4);
+  }
+  .day-tabs {
+    gap: 4px;
+  }
+  .day-tab {
+    font-size: 0.78rem;
+    min-height: 42px;
+  }
+}
+
+/* Lesson List & Rows */
 .lesson-list {
   display: flex;
   flex-direction: column;
@@ -128,13 +291,14 @@
   gap: 12px;
   padding: 12px 14px;
   border-radius: var(--rad-sm);
-  background: var(--bg-canvas);
+  background: var(--bg-subtle);
   border: 1px solid var(--border);
   transition: border-color 150ms ease, background-color 150ms ease;
+  min-width: 0;
 }
 
 .lesson-row:hover {
-  background: #FFFFFF;
+  background: var(--bg-hover);
   border-color: var(--brand);
 }
 
@@ -149,6 +313,7 @@
   border-radius: 10px;
   background: var(--bg-surface);
   border: 1px solid var(--border);
+  color: var(--ink-strong);
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 0.85rem;
@@ -161,7 +326,7 @@
 .lesson-row.is-now .lesson-num {
   background: var(--brand);
   border-color: var(--brand);
-  color: #FFFFFF;
+  color: var(--ink-on-brand);
 }
 
 .break-divider {
@@ -172,15 +337,24 @@
   padding: 2px 0;
 }
 
+@media (max-width: 520px) {
+  .lesson-row {
+    flex-wrap: wrap;
+    padding: 11px 12px;
+    gap: 8px;
+  }
+}
+
 /* Quarter Strip & GPA Summary Header */
 .quarter-strip {
   display: inline-grid;
-  grid-template-columns: repeat(5, minmax(58px, 1fr));
+  grid-template-columns: repeat(5, minmax(56px, 1fr));
   gap: 4px;
   padding: 4px;
   background: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: var(--rad-sm);
+  max-width: 100%;
 }
 
 .q-btn {
@@ -192,12 +366,29 @@
   font-weight: 700;
   font-size: 0.84rem;
   color: var(--ink-muted);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.q-btn:hover {
+  color: var(--ink-strong);
 }
 
 .q-btn.active {
   background: var(--brand);
-  color: #FFFFFF;
+  color: var(--ink-on-brand);
   box-shadow: var(--shadow-xs);
+}
+
+@media (max-width: 540px) {
+  .quarter-strip {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .q-btn {
+    padding: 6px 4px;
+    font-size: 0.78rem;
+  }
 }
 
 .gpa-summary-bar {
@@ -216,6 +407,8 @@
 @media (max-width: 720px) {
   .gpa-summary-bar {
     grid-template-columns: minmax(0, 1fr);
+    padding: var(--sp-4);
+    gap: var(--sp-4);
   }
 }
 
@@ -254,6 +447,7 @@
   overflow: hidden;
   box-shadow: var(--shadow-xs);
   transition: border-color 150ms ease, box-shadow 150ms ease;
+  min-width: 0;
 }
 
 .subj-card:hover {
@@ -270,6 +464,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-width: 0;
 }
 
 .subj-monogram {
@@ -319,10 +514,19 @@
   font-size: 0.83rem;
 }
 
-.marks-drawer, .calc-drawer {
+.marks-drawer,
+.calc-drawer {
   padding: var(--sp-4) var(--sp-5);
-  background: var(--bg-canvas);
+  background: var(--bg-subtle);
   border-top: 1px solid var(--border);
+}
+
+@media (max-width: 540px) {
+  .subj-card-body,
+  .marks-drawer,
+  .calc-drawer {
+    padding: var(--sp-4);
+  }
 }
 
 .fo-chip-list {
@@ -340,6 +544,7 @@
   border-radius: var(--rad-xs);
   background: var(--bg-surface);
   border: 1px solid var(--border);
+  color: var(--ink-strong);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
@@ -351,29 +556,7 @@
   cursor: pointer;
 }
 
-/* Celebration Spark Particles when Grade reaches 5 */
-.spark-container {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 120;
-  overflow: hidden;
-}
-
-@keyframes hubSpark {
-  0% { transform: translate(0, 0) scale(1); opacity: 1; }
-  100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
-}
-
-.hub-spark-dot {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  animation: hubSpark 680ms var(--ease-out) forwards;
-}
-
-/* BIL Exams Grid & Pomodoro */
+/* BIL Exams Grid */
 .exams-calc-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -386,10 +569,30 @@
   }
 }
 
-.pomo-clock-display {
-  font-family: var(--font-mono);
-  font-size: 2.6rem;
-  font-weight: 800;
-  color: var(--brand-navy);
-  letter-spacing: -0.04em;
+/* Tasks & Homework Rows */
+.task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--rad-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+
+.task-row.is-done {
+  opacity: 0.65;
+}
+
+/* Honest Empty & Onboarding Cards */
+.hub-empty-card {
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--rad-lg);
+  padding: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
 }

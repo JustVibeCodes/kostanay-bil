@@ -1,41 +1,92 @@
 /* ==========================================================================
-   Kostanay BIL — Campus Contacts & Parent Inquiry Controller (campus.html)
+   Kostanay BIL — Campus Contacts Controller (campus.html)
+   Copy-address and copy-phone helpers with localized toast feedback.
    ========================================================================== */
 (function () {
   'use strict';
 
   const KBIL = (window.KBIL = window.KBIL || {});
 
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) { /* ignore */ }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
-    const copyBtn = document.getElementById('btn-copy-address');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function () {
-        const addr = 'г. Костанай, пр. Кобыланды батыра, 31 — Лицей-интернат «Білім-Инновация»';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(addr).catch(function () {});
-        }
-        KBIL.toast('Адрес скопирован в буфер обмена');
+    const copyAddrBtn = document.getElementById('btn-copy-address');
+    if (copyAddrBtn) {
+      copyAddrBtn.addEventListener('click', function () {
+        const lang = KBIL.getLang ? KBIL.getLang() : 'ru';
+        const addr = lang === 'kz'
+          ? 'Қостанай қ., Қобыланды батыр даңғылы, 31 — Қостанай «Білім-Инновация» лицей-интернаты'
+          : lang === 'en'
+            ? '31 Kobylandy Batyr Ave, Kostanay — Kostanay Bilim-Innovation Boarding Lyceum'
+            : 'г. Костанай, пр. Кобыланды батыра, 31 — Лицей-интернат «Білім-Инновация»';
+
+        copyText(addr);
+
+        const toastMsg = lang === 'kz'
+          ? 'Мекенжай көшірілді'
+          : lang === 'en'
+            ? 'Address copied to clipboard'
+            : 'Адрес скопирован в буфер обмена';
+
+        if (KBIL.toast) KBIL.toast(toastMsg);
       });
     }
 
-    const form = document.getElementById('campus-inquiry-form');
-    if (form) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const nm = document.getElementById('inq-name').value.trim();
-        const ph = document.getElementById('inq-contact').value.trim();
-        const msg = document.getElementById('inq-msg').value.trim();
-        if (!nm || !ph || !msg) {
-          KBIL.toast('Пожалуйста, заполни все поля обращения');
-          return;
-        }
-        const saved = KBIL.storage.get('kbil_inquiries_v1', []);
-        saved.unshift({ name: nm, contact: ph, msg: msg, at: new Date().toISOString() });
-        KBIL.storage.set('kbil_inquiries_v1', saved.slice(0, 20));
-        form.reset();
-        const okBox = document.getElementById('inq-success-note');
-        if (okBox) okBox.style.display = 'block';
-        KBIL.toast('Обращение сохранено! Приёмная свяжется с вами.');
+    const copyPhoneBtn = document.getElementById('btn-copy-phone');
+    if (copyPhoneBtn) {
+      copyPhoneBtn.addEventListener('click', function () {
+        const lang = KBIL.getLang ? KBIL.getLang() : 'ru';
+        const phone = (KBIL.CONFIG && KBIL.CONFIG.phone) || '+7 (7142) 55-04-11';
+
+        copyText(phone);
+
+        const toastMsg = lang === 'kz'
+          ? 'Телефон нөмірі көшірілді'
+          : lang === 'en'
+            ? 'Phone number copied'
+            : 'Телефон скопирован в буфер обмена';
+
+        if (KBIL.toast) KBIL.toast(toastMsg);
+      });
+    }
+
+    const copyEmailBtn = document.getElementById('btn-copy-email');
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', function () {
+        const lang = KBIL.getLang ? KBIL.getLang() : 'ru';
+        const email = (KBIL.CONFIG && KBIL.CONFIG.email) || 'kostanaybil@mail.kz';
+
+        copyText(email);
+
+        const toastMsg = lang === 'kz'
+          ? 'Пошта көшірілді'
+          : lang === 'en'
+            ? 'Email copied'
+            : 'Почта скопирована в буфер обмена';
+
+        if (KBIL.toast) KBIL.toast(toastMsg);
       });
     }
   });

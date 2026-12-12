@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var r=(localStorage.getItem('kbil_theme')||'').replace(/"/g,'');var t=(r==='dark'||r==='light')?r:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -17,25 +18,25 @@
   <div id="site-shell-top"></div>
 
   <main>
-    <!-- 1. SIGNATURE ASYMMETRIC COMMAND HERO (Live Bell Countdown + Interactive BIL Calendar) -->
+    <!-- 1. HERO: FACTUAL INTRO, LIVE 08:30 BELL STATUS & BIL PLATFORM CALENDAR -->
     <section class="section">
       <div class="container hero-split">
         <div class="reveal">
-          <span class="kicker" data-i18n="hero_kicker">КОСТАНАЙ · ЛИЦЕЙ-ИНТЕРНАТ ДЛЯ ОДАРЁННЫХ ДЕТЕЙ</span>
-          <h1 style="margin-top:14px" data-i18n="hero_title">Сильная наука, четыре языка и единый цифровой хаб ученика.</h1>
+          <span class="kicker" data-i18n="hero_kicker">КОСТАНАЙ · 7–11 КЛАССЫ · ОДНА СМЕНА С 08:30</span>
+          <h1 style="margin-top:14px" data-i18n="hero_title">Костанайский лицей-интернат «Білім-Инновация»</h1>
           <p style="margin-top:16px;font-size:1.05rem;color:var(--ink-muted)" data-i18n="hero_desc">
-            Официальная среда Костанайского БИЛ: углублённый STEM на английском, олимпиадная подготовка ҚБО, мониторинг БТС и встроенный веб-модуль BilimOS с живым расписанием и калькулятором оценок.
+            Углублённое изучение математики, физики, химии, биологии и информатики на английском языке, график экзаменов БТС и ҚБО, расписание звонков с 08:30 и веб-дневник ученика.
           </p>
 
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px">
             <a class="btn btn-primary" href="hub.html">
               <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
-              <span data-i18n="hero_cta_hub">Открыть BilimOS Hub</span>
+              <span data-i18n="hero_cta_hub">Открыть дневник и оценки</span>
             </a>
-            <a class="btn btn-outline" href="admissions.html" data-i18n="hero_cta_adm">Поступление в 7 класс</a>
+            <a class="btn btn-outline" href="academics.html#exam-registry" data-i18n="hero_cta_acad">График экзаменов</a>
           </div>
 
-          <!-- Signature Live Bell & Period Progress Strip -->
+          <!-- Real 08:30 Bell Schedule Status (or User's Saved Timetable) -->
           <div class="live-bell-card" id="home-live-bell" aria-live="polite"></div>
         </div>
 
@@ -44,114 +45,44 @@
       </div>
     </section>
 
-    <!-- 2. ARCHITECTURAL METRICS LEDGER -->
+    <!-- 2. COMPACT 4-CELL FACTUAL STATS STRIP -->
     <section class="section-tight">
       <div class="container reveal reveal-d2">
         <div class="metrics-ledger">
           <div class="metric-cell">
             <span class="metric-val" data-i18n="m1_val">7–11</span>
             <span class="metric-lbl" data-i18n="m1_lbl">Классы обучения</span>
-            <span class="metric-sub" data-i18n="m1_sub">Конкурсный отбор с 6 класса на bilemtihan.kz</span>
+            <span class="metric-sub" data-i18n="m1_sub">Казахское и русское отделения, обучение в 1 смену с 08:30</span>
           </div>
           <div class="metric-cell">
-            <span class="metric-val" data-i18n="m2_val">4 языка</span>
-            <span class="metric-lbl" data-i18n="m2_lbl">Қазақ · Рус · Eng · Tür</span>
-            <span class="metric-sub" data-i18n="m2_sub">STEM-предметы на английском, сертификация PET и TSS</span>
+            <span class="metric-val" data-i18n="m2_val">08:30–15:30</span>
+            <span class="metric-lbl" data-i18n="m2_lbl">Одна смена</span>
+            <span class="metric-sub" data-i18n="m2_sub">8 уроков по 45 минут, после уроков — кружки и самоподготовка</span>
           </div>
           <div class="metric-cell">
-            <span class="metric-val" data-i18n="m3_val">ҚБО & БТС</span>
-            <span class="metric-lbl" data-i18n="m3_lbl">Олимпиадный резерв</span>
-            <span class="metric-sub" data-i18n="m3_sub">Ежегодные медали областных, республиканских и мировых этапов</span>
+            <span class="metric-val" data-i18n="m3_val">ҚБО · БТС · PET · TSS</span>
+            <span class="metric-lbl" data-i18n="m3_lbl">Экзамены и олимпиады</span>
+            <span class="metric-sub" data-i18n="m3_sub">4 среза БТС, 3 этапа ҚБО и языковые экзамены в учебном году</span>
           </div>
           <div class="metric-cell">
-            <span class="metric-val" data-i18n="m4_val">98%+</span>
-            <span class="metric-lbl" data-i18n="m4_lbl">Гранты ведущих вузов</span>
-            <span class="metric-sub" data-i18n="m4_sub">NU, SDU, KBTU и зарубежные исследовательские университеты</span>
+            <span class="metric-val" data-i18n="m4_val">4 языка</span>
+            <span class="metric-lbl" data-i18n="m4_lbl">Қазақ · Рус · Eng · Tür</span>
+            <span class="metric-sub" data-i18n="m4_sub">Естественно-математические предметы преподаются на английском</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. ALTERNATING EDITORIAL CAMPUS & ACADEMIC STORY -->
-    <section class="section section-alt">
-      <div class="container split-2">
-        <div>
-          <img src="assets/images/campus-hero.svg" width="720" height="460" alt="Архитектурная иллюстрация кампуса Костанай БИЛ" style="border-radius:var(--rad-lg);border:1px solid var(--border);box-shadow:var(--shadow-sm)">
-        </div>
-        <div>
-          <span class="kicker" data-i18n="home_story_kicker">АРХИТЕКТУРА ОБУЧЕНИЯ</span>
-          <h2 style="margin-top:10px" data-i18n="home_story_title">Не просто уроки, а академическая экосистема полного дня</h2>
-          <p style="margin-top:12px;color:var(--ink-muted)" data-i18n="home_story_desc">
-            В Костанайском «Білім-Инновация» учебный корпус, научные лаборатории и пансион работают как единый кампус: утренние профильные пары, послеобеденные олимпиадные лиги и вечерняя подготовка с кураторами.
-          </p>
-
-          <div style="display:flex;flex-direction:column;gap:14px;margin-top:22px">
-            <div class="panel-subtle">
-              <strong style="display:block;color:var(--ink-strong)" data-i18n="home_p1_t">01 · Естественно-математический фокус на английском</strong>
-              <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:4px" data-i18n="home_p1_d">Алгебра, геометрия, физика, химия, биология и информатика ведутся по международным программам с терминологией на английском языке.</p>
-            </div>
-            <div class="panel-subtle">
-              <strong style="display:block;color:var(--ink-strong)" data-i18n="home_p2_t">02 · Прозрачная диагностика БТС, ҚБО, PET и TSS</strong>
-              <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:4px" data-i18n="home_p2_d">Четыре среза Білім Тексеру Сынағы в год, три этапа Қазақстан Білім Олимпиадасы и языковые экзамены Cambridge PET / Turkish TSS.</p>
-            </div>
-            <div class="panel-subtle">
-              <strong style="display:block;color:var(--ink-strong)" data-i18n="home_p3_t">03 · Ценностное воспитание и наставничество</strong>
-              <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:4px" data-i18n="home_p3_d">Клубы Zhas Galym, KIOT Robotics, дебаты, домбыра, спорт и поддержка выпускников БИЛ по всему миру.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. BILIMOS WEB STUDENT HUB CALLOUT -->
+    <!-- 3. OFFICIAL BIL PLATFORMS -->
     <section class="section">
-      <div class="container">
-        <div class="panel hero-split" style="background:linear-gradient(135deg,#FFFFFF 0%,#EFF6FF 100%);align-items:center">
-          <div>
-            <span class="kicker" data-i18n="home_hub_kicker">ВСТРОЕННЫЙ МОДУЛЬ BILIMOS WEB</span>
-            <h2 style="margin-top:10px" data-i18n="home_hub_title">Твоё расписание, оценки BilimClass и калькуляторы БТС/ҚБО — прямо на сайте</h2>
-            <p style="margin-top:12px;color:var(--ink-muted)" data-i18n="home_hub_desc">
-              Мы перенесли движок приложения BilimOS в веб-кабинет лицея: расписание на сегодня и неделю, все предметы с датами ФО/БЖБ/ТЖБ, расчёт нужного балла до «5» и персональная статистика экзаменов BIL Platform.
-            </p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
-              <a class="btn btn-navy" href="hub.html" data-i18n="home_hub_btn">Перейти в Кабинет ученика</a>
-              <a class="btn btn-outline" href="academics.html#exam-registry">График БТС и ҚБО</a>
-            </div>
-          </div>
-          <div class="panel-subtle" style="background:#FFFFFF">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-              <span class="badge badge-mint mono">GPA 4.71 · 2 ЧЕТВЕРТЬ</span>
-              <span class="mono" style="font-size:0.78rem;color:var(--ink-muted)">ФО 25% · БЖБ 25% · ТЖБ 50%</span>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:8px">
-              <div class="event-row" style="justify-content:space-between">
-                <div><strong>Informatics (Python & C++)</strong><div style="font-size:0.76rem;color:var(--ink-muted)">ФО 10.0 · БЖБ 15/15 · ТЖБ 24/25</div></div>
-                <span class="badge badge-mint mono" style="font-size:0.86rem">98.0% · «5»</span>
-              </div>
-              <div class="event-row" style="justify-content:space-between">
-                <div><strong>Algebra (STEM Eng)</strong><div style="font-size:0.76rem;color:var(--ink-muted)">ФО 9.3 · БЖБ 13/15 · Нужно ≥19/25 на ТЖБ</div></div>
-                <span class="badge badge-sky mono" style="font-size:0.86rem">87.0% · «5»</span>
-              </div>
-              <div class="event-row" style="justify-content:space-between">
-                <div><strong>БТС-3 · Мониторинг БИЛ</strong><div style="font-size:0.76rem;color:var(--ink-muted)">Порог 50% выполнен · Русская / Қазақ тобы</div></div>
-                <span class="badge badge-sand mono" style="font-size:0.86rem">91 / 100</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. OFFICIAL BIL DIGITAL ECOSYSTEM DOCK -->
-    <section class="section-tight">
       <div class="container">
         <div class="section-head" style="margin-bottom:var(--sp-5)">
           <div class="section-head-copy">
-            <span class="kicker" data-i18n="eco_kicker">ЦИФРОВАЯ ЭКОСИСТЕМА БИЛ</span>
-            <h2 data-i18n="eco_title">Все платформы лицея в одном клике</h2>
+            <span class="kicker" data-i18n="eco_kicker">ОФИЦИАЛЬНЫЕ ПЛАТФОРМЫ</span>
+            <h2 data-i18n="eco_title">Основные сайты для учеников и родителей</h2>
           </div>
         </div>
-        <div class="eco-strip" id="home-ecosystem"></div>
+        <div class="grid-4" id="home-ecosystem"></div>
       </div>
     </section>
   </main>
